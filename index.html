@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1 class="title">Hashir Blogs</h1>
+    <div class="main">
+      <h1 class="heading">Sign Up</h1>
+      <div class="btns">
+        <a href="login.html">Login</a>
+        <a href="index.html">Signup</a>
+      </div>
+      <div id="error-msg"></div>
+      <input type="text" placeholder="First name" id="fName" required />
+      <input type="text" placeholder="Last name" id="lName" required />
+      <input type="email" placeholder="Email" id="email" required />
+      <input type="password" placeholder="Password" id="password" required />
+      <button onclick="signup()">Signup</button>
+
+      <div class="direct-link">
+        <p>Already have a account?</p>
+        <a href="login.html">Login now</a>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

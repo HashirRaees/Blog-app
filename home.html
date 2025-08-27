@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hashir Blogs</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Righteous&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
+      * {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins";
+      }
+      nav {
+        padding: 15px 50px;
+        display: flex;
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        background-color: white;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0px 0px 12px gray;
+        /* background-color: antiquewhite; */
+      }
+      .logo {
+        color: #0048aa;
+        font-size: 30px;
+        font-family: "Pacifico";
+        font-weight: 300;
+      }
+      .welcome {
+        display: flex;
+        gap: 8px;
+        font-size: 2vw;
+      }
+      #left {
+        color: rgb(63, 177, 214);
+      }
+      #right {
+        color: rgb(63, 177, 214);
+      }
+      .logout {
+        padding: 13px 40px;
+        transition: 0.3s;
+        background-color: #0048aa;
+        border-radius: 10px;
+        color: white;
+        text-decoration: none;
+      }
+      .logout:hover {
+        background-color: #002b68;
+      }
+      .posts {
+        height: 110vh;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        /* background-color: antiquewhite; */
+      }
+      .post-form h1 {
+        text-align: center;
+        color: #111;
+      }
+      .post-form {
+        width: 30%;
+        padding: 10px 30px;
+        display: flex;
+        flex-direction: column;
+        border-radius: 30px;
+        gap: 10px;
+        color: rgb(30, 95, 235);
+        background-color: #7d808162;
+        backdrop-filter: blur(20px);
+      }
+      .post-form input {
+        height: 30px;
+        width: 60%;
+        padding: 0px 10px;
+      }
+      textarea {
+        padding: 10px 10px;
+      }
+      #post {
+        border-radius: 30px;
+        border: none;
+        background-color: rgb(63, 177, 214);
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 14px 0px;
+        transition: 0.2s;
+      }
+      #post:hover {
+        background-color: rgb(4, 136, 180);
+      }
+      #post-cont {
+        padding: 10px 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* background-color: #0048aa; */
+      }
+      #postTitle {
+        color: rgb(30, 95, 235);
+        text-align: center;
+        font-size: 3vw;
+      }
+      #authorName {
+        color: #111;
+        text-align: center;
+        font-size: 2vw;
+      }
+      #postContent {
+        color: gray;
+        font-size: 14px;
+        text-align: center;
+      }
+      #postDate {
+        font-size: 12px;
+      }
+      .inner-post {
+        width: 60%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        gap: 10px;
+      }
+      @media screen and (max-width: 640px) and (min-width: 320px) {
+        .logo {
+          font-size: 20px;
+          text-wrap: nowrap;
+        }
+        nav {
+          padding: 20px 20px;
+        }
+        .welcome {
+          font-size: 4vw;
+          gap: 0px;
+          flex-direction: column;
+          align-items: center;
+        }
+        .logout {
+          font-size: 12px;
+          padding: 14px 20px;
+        }
+        .post-form {
+          width: 80%;
+          gap: 5px;
+          height: 450px;
+          padding: 20px 20px;
+        }
+        .post-form input {
+          height: 30px;
+        }
+        .post-form h1 {
+          font-size: 20px;
+          text-align: center;
+          color: #111;
+        }
+        #post {
+          padding: 10px;
+          font-size: 14px;
+        }
+        .posts {
+          height: 90vh;
+        }
+        #postTitle {
+          font-size: 7vw;
+        }
+        #authorName {
+          font-size: 5vw;
+        }
+        .inner-post {
+          width: 80%;
+        }
+      }
+    </style>
+  </head>
+  <body onload="getUser()">
+    <nav>
+      <h1 class="logo">Hashir Blogs</h1>
+      <a class="logout" href="login.html">Log Out</a>
+    </nav>
+
+    <div class="posts">
+      <div class="welcome">
+        <h2>Welcome</h2>
+        <div style="display: flex; gap: 5px">
+          <h2 id="left"></h2>
+          <h2 id="right"></h2>
+        </div>
+      </div>
+      <div class="post-form">
+        <h1>Add a Post</h1>
+        <label for="author">Author's Name :</label>
+        <input
+          type="text"
+          placeholder="author's name"
+          name="author"
+          id="author"
+        />
+
+        <label for="title">Blog title :</label>
+        <input
+          type="text"
+          placeholder="blog title"
+          name="title"
+          id="blogTitle"
+        />
+
+        <label for="date">Date :</label>
+        <input type="date" name="date" id="blogDate" />
+
+        <label for="content">Content :</label>
+        <textarea name="content" id="blogContent" rows="6"></textarea>
+
+        <button id="post" onclick="addPost()">Post</button>
+      </div>
+    </div>
+
+    <div id="post-cont">
+      <div class="inner-post">
+        <h1 id="postTitle"></h1>
+        <h2 id="authorName"></h2>
+        <p id="postContent"></p>
+        <p id="postDate"></p>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
